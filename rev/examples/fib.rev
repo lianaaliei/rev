@@ -1,0 +1,15 @@
+// Fibonacci pair, the classic reversible example.
+//   forward:  given n, computes x1 = F(n+1), x2 = F(n+2)  (and leaves n = 0)
+//   backward: given the pair (x1, x2), recovers n -- the SAME code answers
+//             "which Fibonacci number is this?" without any search code.
+var n, x1, x2;
+
+proc fib {
+  if n = 0 then
+    x1 ^= 1; x2 ^= 1
+  else
+    n -= 1; call fib; x1 += x2; x1 <> x2
+  fi x1 = x2
+}
+
+main { call fib }

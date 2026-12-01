@@ -1,0 +1,16 @@
+// In-place array reversal. Reversal is its own inverse, so `rev back` reverses it again.
+var i, j, half;
+array a[8];
+
+main {
+  half += 4;
+  from i = 0 do skip
+  loop
+    j += 7 - i;
+    a[i] <> a[j];
+    j -= 7 - i;
+    i += 1
+  until i = half;
+  i -= half;
+  half -= 4
+}

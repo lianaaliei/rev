@@ -1,0 +1,15 @@
+// A 16-round Feistel cipher. There is NO decrypt function:
+//   rev run  cipher.rev --set L=.. --set R=.. --set key=..    encrypts
+//   rev back cipher.rev --set L=.. --set R=.. --set key=..    decrypts
+// (running the program backwards is decryption)
+var L, R, key, i;
+
+main {
+  from i = 0 do skip
+  loop
+    L ^= ((R * 2654435761 + key * (i + 1)) ^ (R >> 7)) & 4294967295;
+    L <> R;
+    i += 1
+  until i = 16;
+  i -= 16
+}
